@@ -1,0 +1,34 @@
+name: Coder Proprietary CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install bubblewrap for real sandbox end-to-end tests
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y bubblewrap
+
+      - name: Compile-check all Python modules
+        run: python3 -m compileall -q coder tests
+
+      - name: Run full unit, security, proprietary audit, and bubblewrap E2E suite
+        env:
+          DO_NOT_TRACK: "1"
+          CODER_LOCAL_ONLY: "1"
+        run: python3 -m unittest discover -s tests -v

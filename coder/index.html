@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coder — Tomey General Company, LLC</title>
+<style>
+:root{
+  --bg:#0d2024;
+  --panel:#132c31;
+  --field:#09181b;
+  --line:#274a4d;
+  --text:#eaf4f1;
+  --muted:#95b3ae;
+  --gold:#e8b954;
+  --teal:#68d4ba;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  padding:24px;
+  font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  max-width:1280px;
+  margin-inline:auto;
+}
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:16px;
+  padding-bottom:18px;
+  border-bottom:1px solid var(--line);
+}
+h1{margin:0;font-size:29px;letter-spacing:-1px}
+h2{font-size:19px;margin:0 0 12px}
+h3{font-size:15px}
+small,.muted{color:var(--muted)}
+.brand{display:flex;gap:14px;align-items:center}
+.monogram{
+  display:grid;
+  place-items:center;
+  background:#134b45;
+  border:2px solid var(--gold);
+  color:var(--gold);
+  font-weight:900;
+  border-radius:13px;
+  height:54px;
+  width:54px;
+  font-size:29px;
+}
+#health{font-size:13px;color:var(--gold);text-align:right}
+.layout{
+  display:grid;
+  grid-template-columns:minmax(320px,1fr) minmax(390px,1.2fr);
+  gap:19px;
+  margin-top:22px;
+}
+.panel{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:21px;
+  min-width:0;
+}
+label{display:block;font-size:13px;margin:13px 0 7px;font-weight:650}
+input,textarea{
+  font:inherit;
+  background:var(--field);
+  border:1px solid #527572;
+  color:#fff;
+  padding:11px;
+  border-radius:7px;
+  width:100%;
+}
+input:focus,textarea:focus{outline:2px solid var(--teal);outline-offset:1px}
+textarea{resize:vertical;min-height:98px}
+button{
+  background:var(--gold);
+  color:#132126;
+  padding:11px 16px;
+  border:0;
+  border-radius:7px;
+  cursor:pointer;
+  font-weight:750;
+}
+button.secondary{
+  background:#244b49;
+  color:#eaf4f1;
+  border:1px solid #49716a;
+}
+button:disabled{opacity:.48;cursor:default}
+.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:15px}
+.badge{
+  background:#1b4742;
+  border:1px solid #47786f;
+  padding:6px 11px;
+  border-radius:6px;
+  color:var(--teal);
+  font-size:12px;
+}
+.console{
+  background:#061012;
+  border:1px solid #3a5955;
+  border-radius:9px;
+  color:#bfecd9;
+  font:13px/1.55 ui-monospace,"Cascadia Code",Consolas,monospace;
+  min-height:210px;
+  max-height:420px;
+  overflow:auto;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  padding:16px;
+}
+.console-row{display:flex;gap:10px;align-items:center}
+.console-row input{font-family:ui-monospace,Consolas,monospace}
+.help{font-size:12px;line-height:1.5;margin-top:9px;color:var(--muted)}
+.notice{min-height:22px;font-size:13px;white-space:pre-wrap;color:var(--teal)}
+.notice.bad{color:#ffa9a1}
+table{border-collapse:collapse;width:100%}
+td,th{padding:11px 9px;border-bottom:1px solid var(--line);font-size:13px;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:650}
+td button{padding:5px 10px;font-size:12px}
+code{font-size:12px;color:var(--teal)}
+#job-detail{
+  font:12px/1.5 ui-monospace,Consolas,monospace;
+  white-space:pre-wrap;
+  overflow:auto;
+  max-height:240px;
+  background:var(--field);
+  padding:12px;
+  border-radius:8px;
+}
+@media(max-width:870px){
+  .layout{grid-template-columns:1fr}
+  body{padding:14px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="monogram">C</div>
+    <div>
+      <h1>Coder</h1>
+      <small>Local Qwen software development • Tomey General Company, LLC</small>
+    </div>
+  </div>
+  <div>
+    <div id="health" aria-live="polite">Connecting…</div>
+    <div style="text-align:right;margin-top:7px"><span class="badge">On-device only</span></div>
+  </div>
+</header>
+
+<div class="layout">
+  <section class="panel">
+    <h2>1. Choose a repository</h2>
+    <p class="muted">Open an existing checkout or clone a GitHub repository into Coder's local projects folder.</p>
+    <label for="project">Local repository directory</label>
+    <input id="project" placeholder="/home/you/projects/el-grande-acquisitions" autocomplete="off">
+    <div class="actions">
+      <button id="inspect" class="secondary" type="button">Use this folder</button>
+      <span class="badge" id="workspace">No workspace selected</span>
+    </div>
+    <hr style="border:0;border-top:1px solid var(--line);margin:20px 0">
+    <label for="clone-url">Or clone from GitHub</label>
+    <input id="clone-url" placeholder="https://github.com/TomeyGeneralCompany/coder" autocomplete="off">
+    <label for="clone-name">Local folder name (optional)</label>
+    <input id="clone-name" placeholder="coder" autocomplete="off">
+    <div class="actions">
+      <button id="clone" class="secondary" type="button">Clone repository</button>
+    </div>
+    <p class="help">Cloning uses your locally installed Git. Only GitHub HTTPS URLs are accepted; private repositories require Git credentials already configured on the computer.</p>
+    <div id="workspace-note" class="notice" role="status"></div>
+  </section>
+
+  <section class="panel">
+    <h2>2. Project terminal</h2>
+    <p class="muted">Run individual terminal commands in the selected checkout. Useful for <code>git status</code>, inspecting files, and running tests.</p>
+    <div class="console" id="console" role="log" aria-live="polite">Coder terminal ready.
+Choose a repository, then type a command below.
+This terminal runs commands as your Linux user.
+Coder's autonomous edits remain separately sandboxed in bubblewrap.</div>
+    <label for="command">Command</label>
+    <div class="console-row">
+      <input id="command" placeholder="git status --short" autocomplete="off" spellcheck="false">
+      <button id="run-command" type="button">Run</button>
+    </div>
+    <p class="help">One command per submission; no interactive prompts, pipelines, or shell expansion. Output is capped and each command times out after 45 seconds.</p>
+    <div id="command-note" class="notice" role="status"></div>
+  </section>
+
+  <section class="panel">
+    <h2>3. Give Coder an assignment</h2>
+    <form id="task">
+      <label for="objective">What should Coder do?</label>
+      <textarea id="objective" placeholder="Inspect the failing module and repair the regression without unrelated changes…" required></textarea>
+      <label for="test">Verification command (required)</label>
+      <input id="test" placeholder="python3 -m unittest discover -s tests -v" required>
+      <label for="allow">Allowed project paths (required; one relative path per line)</label>
+      <textarea id="allow" style="min-height:76px" placeholder="src&#10;tests" required></textarea>
+      <div class="actions">
+        <button id="submit" type="submit">Go, my child</button>
+      </div>
+      <p class="help">Coder creates a staged copy, isolates execution in bubblewrap, limits file changes to your allowed paths, runs verification, and saves checkpoints. It never commits, pushes, merges, or deploys automatically.</p>
+      <div id="task-note" class="notice" role="status"></div>
+    </form>
+  </section>
+
+  <section class="panel">
+    <h2>4. Assignments and progress</h2>
+    <p class="muted">One development job runs at a time. Select a job to inspect its stage, verification result, and saved state.</p>
+    <div style="overflow-x:auto">
+      <table>
+        <thead>
+          <tr><th>Assignment</th><th>Stage</th><th>Context</th><th>Verification</th><th></th></tr>
+        </thead>
+        <tbody id="jobs">
+          <tr><td colspan="5">No assignments yet</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>Selected assignment</h3>
+    <div id="job-detail" aria-live="polite">Choose an assignment from the table.</div>
+    <div class="actions">
+      <button class="secondary" id="refresh" type="button">Refresh status</button>
+      <button class="secondary" id="reconcile" type="button" disabled>Reconcile checkpoint</button>
+      <button class="secondary" id="resume" type="button" disabled>Resume job</button>
+    </div>
+  </section>
+</div>
+
+<script>
+"use strict";
+const el = id => document.getElementById(id);
+let chosenJob = null;
+let selectedProject = "";
+
+async function api(url, payload) {
+  const options = payload === undefined
+    ? undefined
+    : { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) };
+  const response = await fetch(url, options);
+  const body = await response.json();
+  if (!response.ok) throw new Error(body.error || "Request failed");
+  return body;
+}
+
+function note(target, message, bad = false) {
+  el(target).textContent = message;
+  el(target).classList.toggle("bad", bad);
+}
+
+function selectProject(path) {
+  selectedProject = path;
+  el("project").value = path;
+  el("workspace").textContent = path;
+  note("workspace-note", "Ready: " + path);
+}
+
+function requireProject() {
+  if (!selectedProject) {
+    throw new Error("Select a repository using Use this folder or Clone repository first");
+  }
+  return selectedProject;
+}
+
+async function action(button, fn, errorTarget) {
+  button.disabled = true;
+  try {
+    await fn();
+  } catch (err) {
+    note(errorTarget, String(err), true);
+  } finally {
+    button.disabled = false;
+  }
+}
+
+el("inspect").onclick = () => action(el("inspect"), async () => {
+  const result = await api("/workspace/inspect", { project: el("project").value });
+  selectProject(result.project);
+}, "workspace-note");
+
+el("clone").onclick = () => action(el("clone"), async () => {
+  note("workspace-note", "Cloning repository…");
+  const result = await api("/workspace/clone", {
+    url: el("clone-url").value,
+    name: el("clone-name").value,
+  });
+  selectProject(result.project);
+  appendConsole("$ git clone " + result.repository + "\n" + result.output);
+}, "workspace-note");
+
+function appendConsole(value) {
+  const box = el("console");
+  box.textContent += "\n" + value;
+  box.scrollTop = box.scrollHeight;
+}
+
+el("run-command").onclick = () => action(el("run-command"), async () => {
+  const project = requireProject();
+  const command = el("command").value.trim();
+  if (!command) throw new Error("Type a command to run");
+  appendConsole("\n" + project + " $ " + command);
+  note("command-note", "Running…");
+  const result = await api("/workspace/command", { project, command });
+  appendConsole(result.output || "(no output)");
+  appendConsole(
+    "[exit " + (result.timed_out ? "timeout" : result.exit_code) + "]" +
+    (result.truncated ? " [output truncated]" : "")
+  );
+  note(
+    "command-note",
+    result.timed_out ? "Command timed out" : "Command finished with exit " + result.exit_code,
+    Boolean(result.timed_out || result.exit_code)
+  );
+}, "command-note");
+
+el("command").addEventListener("keydown", event => {
+  if (event.key === "Enter") {
+    event.preventDefault();
+    el("run-command").click();
+  }
+});
+
+el("task").addEventListener("submit", event => {
+  event.preventDefault();
+  action(el("submit"), async () => {
+    const project = requireProject();
+    const objective = el("objective").value.trim();
+    const test = el("test").value.trim();
+    const paths = el("allow").value.split("\n").map(x => x.trim()).filter(Boolean);
+    if (!objective || !test || !paths.length) {
+      throw new Error("Assignment, verification command, and allowed paths are all required");
+    }
+    const result = await api("/jobs", {
+      project,
+      objective,
+      test_command: test,
+      allowed_paths: paths,
+    });
+    note("task-note", "Queued assignment " + result.id);
+    el("objective").value = "";
+    chosenJob = result.id;
+    await refresh();
+  }, "task-note");
+});
+
+async function showJob(id) {
+  const body = await api("/jobs/" + encodeURIComponent(id));
+  chosenJob = id;
+  const fields = {
+    id: body.id,
+    stage: body.stage,
+    project: body.project,
+    objective: body.objective,
+    context_tokens: body.context_tokens,
+    attempts: body.attempts,
+    verification: body.verification,
+    last_error: body.last_error,
+    allowed_paths: body.allowed_paths,
+    inflight: body.inflight,
+  };
+  el("job-detail").textContent = JSON.stringify(fields, null, 2);
+  el("reconcile").disabled = !body.inflight;
+  el("resume").disabled = body.stage === "complete" || Boolean(body.inflight);
+}
+
+el("reconcile").onclick = () => action(el("reconcile"), async () => {
+  if (!chosenJob) return;
+  const res = await api("/jobs/" + encodeURIComponent(chosenJob) + "/reconcile", {});
+  note("task-note", "Reconciled " + res.id + " back to stage " + res.stage);
+  await refresh();
+}, "task-note");
+
+el("resume").onclick = () => action(el("resume"), async () => {
+  if (!chosenJob) return;
+  const res = await api("/jobs/" + encodeURIComponent(chosenJob) + "/resume", {});
+  note("task-note", "Re-queued " + res.id);
+  await refresh();
+}, "task-note");
+
+async function refresh() {
+  try {
+    const [health, listing] = await Promise.all([api("/health"), api("/jobs")]);
+    el("health").textContent =
+      health.model + " • " + (health.active_job ? "Working" : "Idle") + " • " + health.queued_count + " queued";
+    const tbody = el("jobs");
+    tbody.textContent = "";
+    if (!listing.jobs.length) {
+      const row = document.createElement("tr");
+      const empty = document.createElement("td");
+      empty.colSpan = 5;
+      empty.textContent = "No assignments yet";
+      row.appendChild(empty);
+      tbody.appendChild(row);
+    } else {
+      for (const job of listing.jobs) {
+        const row = document.createElement("tr");
+        for (const value of [job.objective, job.stage, job.context_tokens || "—", job.verification_status || "—"]) {
+          const cell = document.createElement("td");
+          cell.textContent = String(value || "—");
+          row.appendChild(cell);
+        }
+        const cell = document.createElement("td");
+        const button = document.createElement("button");
+        button.className = "secondary";
+        button.textContent = "Details";
+        button.onclick = () => showJob(job.id).catch(e => note("task-note", String(e), true));
+        cell.appendChild(button);
+        row.appendChild(cell);
+        tbody.appendChild(row);
+      }
+    }
+    if (chosenJob) await showJob(chosenJob);
+  } catch (err) {
+    el("health").textContent = String(err);
+  }
+}
+
+el("refresh").onclick = refresh;
+refresh();
+setInterval(refresh, 5000);
+</script>
+</body>
+</html>

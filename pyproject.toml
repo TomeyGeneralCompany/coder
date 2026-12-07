@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tomey-coder"
+version = "1.0.0"
+description = "Tomey General Company, LLC proprietary local-only sandboxed coding engine."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { file = "LICENSE" }
+authors = [
+    { name = "Tomey General Company, LLC" }
+]
+dependencies = []
+
+[project.scripts]
+coder = "coder.__main__:main"
+coder-studio = "coder.server:main"
+
+[tool.setuptools.packages.find]
+include = ["coder*"]
+
+[tool.setuptools.package-data]
+coder = ["index.html"]
