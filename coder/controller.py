@@ -365,11 +365,14 @@ class Controller:
                 "--ro-bind", "/", "/",
                 "--dev", "/dev", "--proc", "/proc", "--tmpfs", "/tmp",
             ]
-            if self.store.root.is_relative_to(Path("/tmp")):
-                for parent in reversed(self.store.root.parents):
-                    if parent != Path("/tmp") and parent.is_relative_to(Path("/tmp")):
-                        command.extend(["--dir", str(parent)])
-                command.extend(["--dir", str(self.store.root)])
+            for tmp_path in (self.store.root, package_root):
+                if tmp_path.is_relative_to(Path("/tmp")):
+                    for parent in reversed(tmp_path.parents):
+                        if parent != Path("/tmp") and parent.is_relative_to(Path("/tmp")):
+                            command.extend(["--dir", str(parent)])
+                    command.extend(["--dir", str(tmp_path)])
+            if package_root.is_relative_to(Path("/tmp")):
+                command.extend(["--ro-bind", str(package_root), str(package_root)])
             command.extend([
                 "--ro-bind", str(self.store.root), str(self.store.root),
                 "--bind", str(conversations), str(conversations),

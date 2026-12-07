@@ -55,6 +55,8 @@ def _manifest(root: Path) -> dict[str, str]:
                 raise ValueError(f"Symbolic directory in project: {relative}")
         dirs[:] = sorted(d for d in dirs if d not in EXCLUDE)
         for name in files:
+            if name in EXCLUDE:
+                continue
             p = Path(current) / name
             relative = p.relative_to(root).as_posix()
             if p.is_symlink():
